@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Love ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{
+  margin:0;
+  height:100vh;
+  background:url("background.JPG") no-repeat center center/cover;
+  font-family:Arial,sans-serif;
+  overflow:hidden;
+  position:relative;
+  color:white;
+}
+.overlay{
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,0.6);
+  z-index:1;
+}
+
+/* FALLING PETALS */
+.petal{
+  position:fixed;
+  top:-50px;
+  pointer-events:none;
+  z-index:15;
+  animation-name:fall;
+  animation-timing-function: linear;
+}
+@keyframes fall{
+  0%{transform: translateY(-50px) rotate(0deg);}
+  100%{transform: translateY(110vh) rotate(360deg);}
+}
+
+/* PASSWORD SCREEN */
+.password-screen{
+  position:fixed;
+  inset:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+}
+.password-box{
+  background:rgba(0,0,0,0.8);
+  padding:40px;
+  border-radius:20px;
+  text-align:center;
+  box-shadow:0 0 25px #ff4d88;
+  animation:fadeIn 1s ease;
+}
+.password-box h2{
+  margin-bottom:20px;
+}
+.password-box input{
+  padding:12px;
+  width:200px;
+  border:none;
+  border-radius:25px;
+  text-align:center;
+  font-size:16px;
+  outline:none;
+}
+.password-box button{
+  margin-top:15px;
+  padding:10px 25px;
+  border:none;
+  border-radius:25px;
+  background:#ff4d88;
+  color:white;
+  cursor:pointer;
+  transition:0.3s;
+}
+.password-box button:hover{
+  background:#e6005c;
+  transform:scale(1.1);
+}
+.error{
+  margin-top:10px;
+  color:#ff4d88;
+}
+.shake{
+  animation:shake 0.4s;
+}
+@keyframes shake{
+  0%{transform:translateX(0);}
+  25%{transform:translateX(-5px);}
+  50%{transform:translateX(5px);}
+  75%{transform:translateX(-5px);}
+  100%{transform:translateX(0);}
+}
+@keyframes fadeIn{
+  from{opacity:0; transform:scale(0.8);}
+  to{opacity:1; transform:scale(1);}
+}
+
+/* HEART */
+.heart{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  font-size:120px;
+  cursor:pointer;
+  animation:pulse 1.5s infinite;
+  display:none;
+  z-index:10;
+}
+@keyframes pulse{
+  0%{transform:translate(-50%,-50%) scale(1);}
+  50%{transform:translate(-50%,-50%) scale(1.2);}
+  100%{transform:translate(-50%,-50%) scale(1);}
+}
+
+/* BUTTONS ROW */
+.buttons{
+  position:fixed;
+  top:20px;
+  left:50%;
+  transform:translateX(-50%);
+  display:none;
+  flex-direction:row;
+  gap:15px;
+  z-index:20;
+  overflow-x:auto;
+  white-space:nowrap;
+  padding:5px;
+}
+.buttons button{
+  flex:0 0 auto;
+  padding:10px 18px;
+  border:none;
+  border-radius:25px;
+  background:#ff4d88;
+  color:white;
+  cursor:pointer;
+  transition:0.3s;
+}
+.buttons button:hover{
+  transform:scale(1.1);
+  background:#e6005c;
+}
+
+/* MESSAGE */
+.message{
+  position:absolute;
+  bottom:40px;
+  left:50%;
+  transform:translateX(-50%);
+  background:rgba(0,0,0,0.6);
+  padding:20px;
+  border-radius:15px;
+  display:none;
+  max-width:90%;
+  max-height:60vh;
+  overflow:auto;
+  z-index:101;
+  pointer-events:auto;
+}
+.message video{
+  pointer-events:auto;
+}
+.gallery img{
+  width:120px;
+  height:150px;
+  object-fit:cover;
+  border-radius:15px;
+  border:3px solid white;
+  cursor:pointer;
+  margin:5px;
+  transition:0.3s;
+}
+.gallery img:hover{
+  transform:scale(1.1);
+  border-color:#ff4d88;
+}
+
+/* FULLSCREEN */
+.fullscreen{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.95);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  opacity:0;
+  pointer-events:none;
+  transition:0.3s;
+  z-index:1000;
+}
+.fullscreen.show{
+  opacity:1;
+  pointer-events:auto;
+}
+.fullscreen img{
+  max-width:90%;
+  max-height:90%;
+  border-radius:15px;
+}
+
+/* VIDEO */
+.video-container{
+  max-width:90%;
+  margin:15px auto;
+}
+.video-container video{
+  width:100%;
+  border-radius:15px;
+}
+
+/* PUZZLE */
+#puzzle-container{
+  position:relative;
+  width:300px;
+  height:300px;
+  margin:15px auto;
+}
+.piece{
+  position:absolute;
+  width:100px;
+  height:100px;
+  background-size:300px 300px;
+  cursor:pointer;
+  border-radius:5px;
+  transition:0.3s;
+}
+#puzzle-message{
+  margin-top:10px;
+  font-size:20px;
+  color:#ff4d88;
+}
+
+/* MATCHING GAME */
+#matching-container{
+  display:grid;
+  grid-gap:10px;
+  justify-content:center;
+  margin-top:15px;
+}
+.card{
+  width:100px;
+  height:100px;
+  perspective:1000px;
+}
+.card-inner{
+  position:relative;
+  width:100%;
+  height:100%;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+  cursor:pointer;
+  border-radius:10px;
+}
+.card.flipped .card-inner{
+  transform:rotateY(180deg);
+}
+.card-front, .card-back{
+  position:absolute;
+  width:100%;
+  height:100%;
+  border-radius:10px;
+  backface-visibility:hidden;
+  background-size:cover;
+  background-position:center;
+}
+.card-front{
+  background:#444;
+}
+.card-back{
+  transform:rotateY(180deg);
+}
+#matching-message{
+  margin-top:10px;
+  color:#ff4d88;
+  font-size:18px;
+}
+</style>
+</head>
+<body>
+
+<div class="overlay"></div>
+<div id="petals-container"></div>
+
+<!-- PASSWORD SCREEN -->
+<div class="password-screen" id="passwordScreen">
+  <div class="password-box" id="passwordBox">
+    <h2>Enter Our Secret ❤️</h2>
+    <input type="password" id="passwordInput" placeholder="Secret Password">
+    <br>
+    <button onclick="checkPassword()">Unlock 💖</button>
+    <div class="error" id="errorMsg"></div>
+  </div>
+</div>
+
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="heart" id="heart">❤️</div>
+
+<!-- BUTTONS ROW -->
+<div class="buttons" id="buttons">
+  <button onclick="showMessage('college')">College Days 🎓</button>
+  <button onclick="showMessage('married')">Married Life 💍</button>
+  <button onclick="showMessage('video')">Video ❤️</button>
+  <button onclick="openPuzzle()">Play Puzzle 🎮</button>
+  <button onclick="openMatching()">Play Matching Game 🎮</button>
+</div>
+
+<div class="message" id="message"></div>
+
+<div class="fullscreen" id="fullscreen">
+  <img src="" id="fs-img">
+</div>
+
+<!-- PUZZLE SCREEN -->
+<div class="fullscreen" id="puzzle-fullscreen">
+  <div style="background:#000; padding:20px; border-radius:15px; text-align:center;">
+    <h2>Wedding Puzzle ❤️</h2>
+    <div id="puzzle-container"></div>
+    <div id="puzzle-message"></div>
+    <button onclick="closePuzzle()" style="margin-top:15px; padding:10px 20px; border:none; border-radius:25px; background:#ff4d88; color:white; cursor:pointer;">Back 💖</button>
+  </div>
+</div>
+
+<!-- MATCHING GAME SCREEN -->
+<div class="fullscreen" id="matching-fullscreen">
+  <div style="background:#000; padding:20px; border-radius:15px; text-align:center; max-width:90vw;">
+    <h2>Memory Matching Game ❤️</h2>
+    <div id="matching-container"></div>
+    <div id="matching-message"></div>
+    <button onclick="closeMatching()" style="margin-top:15px; padding:10px 20px; border:none; border-radius:25px; background:#ff4d88; color:white; cursor:pointer;">Back 💖</button>
+  </div>
+</div>
+
+<script>
+// ===== PETALS =====
+const petalsContainer = document.getElementById("petals-container");
+const totalPetals = 40;
+const petalImages = ["petal1.png","petal2.png"];
+
+function createPetal(){
+  const petal = document.createElement("div");
+  petal.className="petal";
+  
+  const img = petalImages[Math.floor(Math.random()*petalImages.length)];
+  petal.style.background=`url('${img}') no-repeat center/contain`;
+  petal.style.left=Math.random()*100+"vw";
+
+  let size = img==="petal1.png" ? 50 + Math.random()*30 : 80 + Math.random()*40;
+  petal.style.width = size+"px";
+  petal.style.height = size+"px";
+
+  const duration=5 + Math.random()*7; 
+  petal.style.animationDuration = duration+"s";
+  petal.style.animationDelay = Math.random()*5+"s";
+
+  petalsContainer.appendChild(petal);
+
+  petal.addEventListener("animationend", ()=>{ petalsContainer.removeChild(petal); createPetal(); });
+}
+for(let i=0;i<totalPetals;i++) createPetal();
+
+// ===== PASSWORD & HEART =====
+const correctPassword="forever";
+const passwordScreen=document.getElementById("passwordScreen");
+const passwordBox=document.getElementById("passwordBox");
+const passwordInput=document.getElementById("passwordInput");
+const errorMsg=document.getElementById("errorMsg");
+const heart=document.getElementById("heart");
+const buttons=document.getElementById("buttons");
+const message=document.getElementById("message");
+const music=document.getElementById("music");
+const fullscreen=document.getElementById("fullscreen");
+const fsImg=document.getElementById("fs-img");
+
+function checkPassword(){
+  if(passwordInput.value===correctPassword){
+    passwordScreen.style.display="none";
+    heart.style.display="block";
+    music.volume=0.8;
+    music.play().catch(()=>{});
+  } else {
+    errorMsg.innerText="Wrong password my love 😢";
+    passwordBox.classList.add("shake");
+    setTimeout(()=>passwordBox.classList.remove("shake"),400);
+  }
+}
+
+heart.onclick=function(){
+  heart.style.display="none";
+  buttons.style.display="flex";
+}
+
+// ===== SHOW GALLERIES / VIDEO =====
+function showMessage(type){
+  message.style.display="block";
+  let html="";
+  const total=8;
+
+  if(type==="college"){
+    html+=`<h2>College Days 🎓</h2><div class="gallery">`;
+    for(let i=1;i<=total;i++){ html+=`<img src="college${i}.jpg" onclick="openFullscreen(this)">`; }
+    html+=`</div>`;
+  }
+
+  if(type==="married"){
+    html+=`<h2>Married Life 💍</h2><div class="gallery">`;
+    for(let i=1;i<=total;i++){ html+=`<img src="married${i}.jpg" onclick="openFullscreen(this)">`; }
+    html+=`</div>`;
+  }
+
+  if(type==="video"){
+    html+=`
+    <h2>Our Wedding Videos ❤️</h2>
+    <div class="video-container">
+      <video controls playsinline>
+        <source src="https://www.dropbox.com/scl/fi/vd5sju5vejdjsofkzc4o2/wedding1-compressed.mp4?rlkey=3brlq9c15p5x4pbmlixd6oygv&st=bhkffewz&dl=1" type="video/mp4">
+      </video>
+    </div>
+    <div class="video-container">
+      <video controls playsinline>
+        <source src="https://www.dropbox.com/scl/fi/wwrqbtzjnwkgab0kx8uox/wedding2-compressed.mp4?rlkey=vfulv1mqc18hyb6luyrgentmp&st=kalwis3a&dl=1" type="video/mp4">
+      </video>
+    </div>`;
+  }
+
+  message.innerHTML=html;
+}
+
+function openFullscreen(img){
+  fsImg.src=img.src;
+  fullscreen.classList.add("show");
+}
+fullscreen.onclick=()=>fullscreen.classList.remove("show");
+
+// ===== PUZZLE GAME =====
+const puzzleOverlay=document.getElementById("puzzle-fullscreen");
+const puzzleContainer=document.getElementById("puzzle-container");
+const puzzleMessage=document.getElementById("puzzle-message");
+const size=3;
+const puzzleImgURL="wedding1-compressed.jpg";
+let empty,pieces=[];
+
+function openPuzzle(){ puzzleOverlay.classList.add("show"); initPuzzle(); }
+function closePuzzle(){ puzzleOverlay.classList.remove("show"); }
+
+function initPuzzle(){
+  pieces=[]; puzzleContainer.innerHTML=""; puzzleMessage.innerHTML=""; empty={x:2,y:2};
+  for(let y=0;y<size;y++){
+    for(let x=0;x<size;x++){
+      if(x===2 && y===2) continue;
+      const piece=document.createElement("div");
+      piece.className="piece";
+      piece.style.backgroundImage=`url(${puzzleImgURL})`;
+      piece.style.backgroundPosition=`-${x*100}px -${y*100}px`;
+      piece.style.left=x*100+"px";
+      piece.style.top=y*100+"px";
+      piece.dataset.correctX=x;
+      piece.dataset.correctY=y;
+      piece.addEventListener("click",()=>movePiece(piece));
+      puzzleContainer.appendChild(piece);
+      pieces.push({el:piece,x,y});
+    }
+  }
+  shuffle();
+}
+
+function shuffle(){
+  for(let i=0;i<200;i++){
+    const neighbors=pieces.filter(p=>Math.abs(p.x-empty.x)+Math.abs(p.y-empty.y)===1);
+    const rand=neighbors[Math.floor(Math.random()*neighbors.length)];
+    swap(rand);
+  }
+}
+
+function movePiece(pieceEl){
+  const piece=pieces.find(p=>p.el===pieceEl);
+  if(Math.abs(piece.x-empty.x)+Math.abs(piece.y-empty.y)!==1) return;
+  swap(piece);
+  checkWin();
+}
+
+function swap(piece){
+  const tempX=piece.x,tempY=piece.y;
+  piece.x=empty.x; piece.y=empty.y;
+  piece.el.style.left=piece.x*100+"px";
+  piece.el.style.top=piece.y*100+"px";
+  empty.x=tempX; empty.y=tempY;
+}
+
+function checkWin(){
+  for(let p of pieces){
+    if(p.x!=p.el.dataset.correctX||p.y!=p.el.dataset.correctY) return;
+  }
+  puzzleMessage.innerHTML="🎉 You solved it! I love you ❤️";
+}
+
+// ===== MATCHING GAME =====
+const matchingFullscreen=document.getElementById("matching-fullscreen");
+const matchingContainer=document.getElementById("matching-container");
+const matchingMessage=document.getElementById("matching-message");
+let flipped=[], matched=[];
+
+function openMatching(){
+  matchingFullscreen.classList.add("show");
+  initMatching();
+}
+function closeMatching(){
+  matchingFullscreen.classList.remove("show");
+  matchingContainer.innerHTML="";
+  flipped=[]; matched=[]; matchingMessage.innerText="";
+}
+
+function initMatching(){
+  matchingContainer.innerHTML=""; flipped=[]; matched=[]; matchingMessage.innerText="";
+  let matchPhotos=[];
+  for(let i=1;i<=8;i++){
+    matchPhotos.push("college"+i+".jpg");
+    matchPhotos.push("married"+i+".jpg");
+  }
+  let cards=[...matchPhotos,...matchPhotos];
+  cards=cards.sort(()=>0.5-Math.random());
+  let totalCards = cards.length;
+  let columns = 4; 
+  if(totalCards>16) columns = 6;
+  matchingContainer.style.gridTemplateColumns=`repeat(${columns}, 100px)`;
+
+  cards.forEach((img)=>{
+    const card=document.createElement("div");
+    card.className="card";
+    const inner=document.createElement("div");
+    inner.className="card-inner";
+    const front=document.createElement("div");
+    front.className="card-front";
+    const back=document.createElement("div");
+    back.className="card-back";
+    back.style.backgroundImage=`url(${img})`;
+    inner.appendChild(front); inner.appendChild(back);
+    card.appendChild(inner);
+
+    card.addEventListener("click",()=>{
+      if(card.classList.contains("flipped") || matched.includes(card)) return;
+      card.classList.add("flipped"); flipped.push(card);
+      if(flipped.length===2){
+        if(flipped[0].querySelector(".card-back").style.backgroundImage===flipped[1].querySelector(".card-back").style.backgroundImage){
+          matched.push(flipped[0],flipped[1]); flipped=[];
+          if(matched.length===cards.length) matchingMessage.innerText="🎉 You matched all cards! I love you ❤️";
+        } else {
+          setTimeout(()=>{ flipped.forEach(c=>c.classList.remove("flipped")); flipped=[]; },1000);
+        }
+      }
+    });
+    matchingContainer.appendChild(card);
+  });
+}
+</script>
+</body>
+</html>
